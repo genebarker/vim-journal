@@ -1,0 +1,12 @@
+# Vim help tags (auto-generated)
+doc/tags
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Editor files
+*.swp
+*.swo
+*~
+.*.tmp

@@ -1,0 +1,103 @@
+*journal.txt*	Enhanced navigation for journaling and markdown
+
+Author: Eugene F. Barker
+License: MIT
+
+INTRODUCTION					*journal*
+
+The journal plugin enhances Vim's navigation for journaling in markdown and
+text files. It extends gf, gd, and reference jumping to work seamlessly with
+wiki links, markdown references, footnotes, and OSIS Bible references.
+
+The goal is to make Vim's gf and gx commands work perfectly with journaling
+workflows. For example, gd jumps to link definitions and positions the cursor
+for gx to open URLs.
+
+FEATURES					*journal-features*
+
+- Navigate wiki links [[like this]]
+- Navigate markdown link refs [text][1] and their definitions
+- Navigate markdown footnotes [^1] and their definitions
+- Navigate OSIS bible refs like "Jhn 3:16"
+- Smart gf that adds support for Bible refs
+
+MAPPINGS					*journal-mappings*
+
+The following mappings are available in markdown and text files:
+
+gf		Smart goto file under cursor
+		Handles Bible refs like "Jhn 3:16" → bible/kjv/joh/3.md
+		Otherwise behaves like normal |gf|
+
+gd		Jump to definition of reference under cursor
+		Works with markdown refs [text][ref] and footnotes [^note]
+		Positions cursor perfectly for gx to open URLs
+
+[{key}		Jump to previous reference (wiki, markdown, Bible)
+]{key}		Jump to next reference (wiki, markdown, Bible)
+
+Where {key} is configurable (default 'r', see |g:journal_ref_key|)
+
+COMMANDS					*journal-commands*
+
+:JournalJumpToVerse {ref}			*:JournalJumpToVerse*
+	Jump directly to a Bible verse reference.
+	Example: >
+		:JournalJumpToVerse Jhn 3:16
+<
+
+:JournalSmartGoto				*:JournalSmartGoto*
+	Invoke smart goto from current cursor position.
+
+:JournalNextRef					*:JournalNextRef*
+:JournalPrevRef					*:JournalPrevRef*
+	Jump to next/previous reference in the buffer.
+
+:JournalJumpDef					*:JournalJumpDef*
+	Jump to definition of reference under cursor.
+
+CONFIGURATION					*journal-config*
+
+g:journal_enabled				*g:journal_enabled*
+	Set to 0 to disable the plugin entirely.
+	Default: 1
+
+g:journal_ref_key				*g:journal_ref_key*
+	Character to use for reference navigation mappings.
+	Creates [{key} and ]{key} mappings.
+	Default: 'r' (creates [r and ]r)
+	Dvorak users often prefer: 'a' (creates [a and ]a)
+	Example: >
+		let g:journal_ref_key = 'a'
+<
+
+g:journal_bible_pattern				*g:journal_bible_pattern*
+	Regular expression pattern for Bible references.
+	Default: '\v([A-Z][a-z]{2}) (\d+):(\d+)'
+	Matches: "Jhn 3:16", "Gen 1:1", etc.
+
+g:journal_bible_path_template			*g:journal_bible_path_template*
+	Path template for Bible files. Uses {book} and {chapter} placeholders.
+	Default: 'bible/kjv/{book}/{chapter}.md'
+	Example custom path: >
+		let g:journal_bible_path_template = 'scripture/esv/{book}.md'
+<
+
+BIBLE REFERENCE FORMAT				*journal-bible-format*
+
+Bible references should follow this format:
+- 3-letter book abbreviation with first letter capitalized
+- Space, chapter number, colon, verse number
+- Examples: "Jhn 3:16", "Gen 1:1", "Rev 22:21"
+
+Bible files should:
+- Be located according to |g:journal_bible_path_template|
+- Have verses starting with verse number and period
+- Example line: "16. For God so loved the world..."
+
+ABOUT						*journal-about*
+
+Find the latest version of this plugin at:
+https://github.com/eugenebarker/vim-journal
+
+vim:tw=78:ts=8:ft=help:norl:
